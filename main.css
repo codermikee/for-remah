@@ -1,0 +1,104 @@
+body{
+	margin:0;
+	padding: 0;
+	background: linear-gradient(29deg,rgba(55, 219, 85, 1) 0%, rgba(235, 47, 106, 1) 100%);
+	background-attachment: fixed;
+	background-repeat: no-repeat;
+	background-size: cover;
+	display: flex;
+	align-items: center;        
+	justify-content: center;    
+	gap: 2rem;
+	padding: 2rem;
+	box-sizing: border-box;
+	min-height: 100vh;          
+}
+
+/* Left writing-pad container */
+.writing-pad {
+	width: 260px;
+	min-height: 400px;
+	background: repeating-linear-gradient(
+		white 0px,
+		white 24px,
+		#f0f4ff 24px,
+		#f0f4ff 25px
+	);
+	border: 1px solid #d0d0d0;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	padding: 8px 28px 8px 8px;
+	position: relative;
+	margin-top: 0;              
+}
+
+
+
+/* Handwritten-style text */
+.handwritten {
+	margin: 0;
+	font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: #000000;
+	white-space: pre-line;
+}
+
+.text-container {
+	/* Polaroid-like frame */
+	background-color: #0e0e0e;
+	border: 18px solid #f1f1f1;
+	padding: 10px 10px 10px; 
+	width: 380px;           
+	max-height: 480px;        
+	overflow: auto;
+	position: relative;
+	box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+	transform: rotate(-2deg);
+}
+
+.text-container:hover {
+	transform: rotate(0deg);
+}
+
+
+.p1 {
+	font-size:12px;          
+	line-height:12px;
+	text-align: center; 
+	-webkit-background-size:contain;
+	background-size:contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	background: url(image1.jfif) no-repeat center/contain;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: rgb(225, 225, 255, 0);
+	height: 285px;         
+	overflow: hidden;       
+}
+
+.page-layout {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: auto;           
+	gap: 2rem;
+}
+
+.writing-pad,
+.text-container,
+.photo-container {
+	max-width: 100%;
+} 
+
+/* mobile: stack them in a column */
+@media (max-width: 768px) {
+	.page-layout {
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+	.photo-container{
+		margin-top: 350px;
+}
+}
